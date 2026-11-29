@@ -23,32 +23,32 @@
             <main class="container">
                 <article>
                     <h1 class="unholiness regret">poem of the michaels</h1>
-                    <p class="unholiness regret">
+                    <p class="unholiness regret poem">
                     life is like a door<br>
                     never trust a cat<br>
                     because the moon can't swim<br>
                     </p>
-                    <p class="unholiness regret">
+                    <p class="unholiness regret poem">
                     but they live in your house<br>
                     even though they don't like breathing in<br>
                     dead oxygen that's out of warranty<br>
                     </p>
-                    <p class="unholiness regret">
+                    <p class="unholiness regret poem">
                     when the gods turn to glass<br>
                     you'll be drinking lager out of urns<br>
                     and eating peanut butter with mud<br>
                     </p>
-                    <p class="unholiness regret">
+                    <p class="unholiness regret poem">
                     bananas wear socks in the basement<br>
                     because time can't tie its own shoes<br>
                     and the dead spiders are unionising<br>
                     </p>
-                    <p class="unholiness regret">
+                    <p class="unholiness regret poem">
                     and a microwave is just a haunted suitcase<br>
                     henceforth gravity owes me twenty bucks<br>
                     because the couch is plotting against the fridge<br>
                     </p>
-                    <p class="unholiness regret">
+                    <p class="unholiness regret poem">
                     when pickles dream in binary<br>
                     the mountain dew solidifies<br>
                     into a 2007 toyota corolla<br>
@@ -83,6 +83,22 @@
             .then(data => {
                 document.getElementById('footer-placeholder').innerHTML = data;
             });
+
+            const paragraphs = document.getElementsByClassName("poem");
+            
+            for (let i = 0; i < paragraphs.length; i++) { 
+                const lines = paragraphs[i].innerText.split("\n");
+                lines.pop(); // remove blank element
+                paragraphs[i].innerHTML = "";
+                for (let ii = 0; ii < lines.length; ii++) {
+                    const chars = lines[ii].split("");
+                    for (let iii = 0; iii < chars.length; iii++) { // atrocity but it's not a horrid way to randomise (wingdings variety, baby)
+                        chars[iii] = ((Math.floor(Math.random() * 100) % 2) ? chars[iii].toUpperCase() : chars[iii].toLowerCase());
+                    }
+                    paragraphs[i].innerHTML += chars.join(""); 
+                    paragraphs[i].appendChild(document.createElement("br"));
+                }
+            }
         </script>
     </body>
 </html>
