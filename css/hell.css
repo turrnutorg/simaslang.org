@@ -5,6 +5,7 @@
 
 #navbar, footer {
     background: none;
+    color: #434;
 }
 
 #nav-heading {
@@ -49,6 +50,11 @@
   }
 }
 
+marquee {
+    width: 100%;
+    color:#780606;
+}
+
 body {
     font-family: 'Times New Roman', Times, serif;
     background: linear-gradient(#000000, #780606);
@@ -75,4 +81,13 @@ main {
     #nav-links.open {
         background: none;
     }
+}
+
+::selection {
+    color: #ff0000;
+    background-color: none;
+}
+::-moz-selection {
+    color: #ff0000;
+    background-color: none;
 }
