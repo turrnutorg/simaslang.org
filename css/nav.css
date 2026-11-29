@@ -71,11 +71,8 @@
 }
 
 #hell {
-  opacity: 0%;
-}
-
-#hell:hover {
-  opacity: 3%;
+  color: white;
+  text-decoration: none;
 }
 
 @media (max-width: 1280px) {
@@ -90,10 +87,6 @@
     margin-right: 10px;
   }
 
-  #hell {
-    display: none;
-  }
-
   #title {
     margin-left: 12px;
   }
@@ -104,10 +97,6 @@
 
   #nav-links-div.open {
     display: flex;
-  }
-
-  #nav-links {
-    display: none;
   }
 
   #nav-links.open {
