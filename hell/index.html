@@ -89,15 +89,15 @@
             for (let i = 0; i < paragraphs.length; i++) { 
                 const lines = paragraphs[i].innerText.split("\n");
                 lines.pop(); // remove blank element
-                paragraphs[i].innerHTML = "";
+                let str = "";
                 for (let ii = 0; ii < lines.length; ii++) {
                     const chars = lines[ii].split("");
                     for (let iii = 0; iii < chars.length; iii++) { // atrocity but it's not a horrid way to randomise (wingdings variety, baby)
                         chars[iii] = ((Math.floor(Math.random() * 100) % 2) ? chars[iii].toUpperCase() : chars[iii].toLowerCase());
                     }
-                    paragraphs[i].innerHTML += chars.join(""); 
-                    paragraphs[i].appendChild(document.createElement("br"));
+                    str += chars.join("") + "<br>"; 
                 }
+                paragraphs[i].innerHTML = str;
             }
         </script>
     </body>
