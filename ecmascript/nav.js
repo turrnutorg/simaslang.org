@@ -7,8 +7,5 @@ function awaken() {
         const isOpen = navLinks.classList.toggle("open");
         navLinksDiv.classList.toggle("open");
         hamburgerBtn.setAttribute("aria-expanded", isOpen);
-        void document.getElementById("stuffs").offsetWidth;
-        document.getElementById("stuffs").setAttribute("class", isOpen ? "blur" : "deblur");
-        
     });
 }

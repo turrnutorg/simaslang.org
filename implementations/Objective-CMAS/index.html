@@ -7,7 +7,33 @@
         <link rel="stylesheet" href="/css/style.css">
         <link rel="stylesheet" href="/css/nav.css">
         <link rel="icon" href="/assets/favicon.ico">
-        <title>SIMAS</title>
+        <style type="text/css">                       
+            #simas-blurbs {
+                align-items: center;
+                width: 100%;
+            }
+
+            .info-card {
+                border: 5px solid darkgreen;
+                border-radius: 20px;
+                margin-top: 20px;
+                padding: 15px;
+                padding-top: 5px;
+                margin-bottom: 20px;
+                width: 50vw;
+            }
+
+            .info-card h1 {
+                margin-bottom: -10px;
+                font-size: 24px;
+            }
+
+            .info-card h2 {
+                margin-bottom: -10px;
+                font-size: 18px;
+            }
+        </style>
+        <title>Objective-CMAS</title>
     </head>
 
     <body>
@@ -17,7 +43,115 @@
 
         <div id="stuffs">
             <main class="container">
-
+                  <div style="text-align: center;">
+                    <h1 class="page-heading">Objective-CMAS</h1>
+                    <p style="font-size: 22px;">The most recent and advanced version of SIMAS. Now with GUI.</p>
+                    <hr>
+                    <div class="container fades-in" id="simas-blurbs">
+                        <div class="container info-card">
+                            <h1>The Story</h1>
+                            <p>
+                                I am tuvalutorture, and I am the author of Objective-CMAS.<br>
+                                Following the disaster of CMAS, I had taken a hiatus from writing projects in C. In that time, I dabbled in many different things,
+                                from 8086 Assembly to Java to some JS. Obviously, I never became a master of any of them, but it was a good experience nonetheless.
+                                <br>
+                                However, one language I picked up in particular was Objective-C, the dialect of C predominantly used in Apple platforms (Mac OS X, iOS, tvOS, etc.) and the NEXTSTEP operating system.
+                                <br>
+                                I started out making a few small programs, a calculator for Mac OS X Tiger, porting that to my iPod touch, making a rock-paper-scissors game for the iPod, klondike solitaire for the iPod, et cetera.
+                                <br>
+                                Eventually, I felt confident enough to revisit the SIMAS programming language, using the experience I gathered in my hiatus, as well as having learned from the mistakes of CMAS.
+                                <br>
+                                And, as luck would have it, I had a free Labour Day weekend to spend hacking away at SIMAS. 
+                                <br>
+                                And so development began, and Objective-CMAS, rather than trying to slap whatever possible together and then improving on it, was designed from the <em>ground up</em>
+                                to be a much more robust and extensible interpreter, not only taking advantage of the libraries provided (Foundation), but the language <em>itself</em> to build a much more scalable version of SIMAS.
+                                <br>
+                                Eventually, I had reached a point with Objective-CMAS where I felt confident enough to let it rest for a while, taking another two-month hiatus from the language.
+                                <br>
+                                However, the language once again revived when I discovered <a href="https://hackclub.com">Hack Club</a>, and more specifically, the program <em>Cont.d</em>,
+                                a program where the idea is throw something in the pool that you had either finished (or left unfinished) for someone else (or yourself!) to pick up and remake.
+                                <br>
+                                The project I submitted for someone else to remake? Objective-CMAS. This, in turn, inspired me to get <em>back</em> into working on Objective-CMAS, where the language grew even faster and better than before,
+                                and still remains in development to this day.
+                            </p>
+                        </div>
+                        <div class="container info-card">
+                            <h1>The GUI.</h1>
+                            <p>
+                                Objective-CMAS brings a user-friendly GUI to SIMAS for the very first time, and with it comes features such as real-time line highlighting,
+                                a debugger with pause + step (might not seem impressive, but no other SIMAS implementation has this!), and an interactive IDE to allow you
+                                to write & run your code without ever touching a terminal.
+                                <br>
+                                Written in Application Kit for Mac OS X, it is a fully native application that takes full advantage of your Macintosh computer, rather
+                                than using a heavyweight framework like Electron (🤮). It runs straight as with minimal overhead.
+                            </p>
+                        </div>
+                        <div class="container info-card">
+                            <h1>SIMAS, evolved.</h1>
+                            <h2>Scoping</h2>
+                            <p>
+                                With Objective-CMAS came great enhancements, the most noticable of which being <em>scoping</em>.
+                                <br>
+                                Prior to Objective-CMAS, every single variable would belong to the global scope, with zero regard for pre-existing variables.
+                                <br>
+                                Additionally, labels were also global, allowing you to do things that shouldn't be possible in <em>any</em> sane language, such as
+                                jumping into a function's code willy-nilly.
+                                <br>
+                                With Objective-CMAS, none of those issues exist now, as variables <strong>AND</strong> labels are now block-scoped,
+                                meaning you can access variables and labels in higher scopes, but inner scoped variables and labels are now <em>inaccessible</em>
+                                outside of those inner scopes, just as any other programming language would have it.
+                            </p>
+                            <h2>Structures</h2>
+                            <p>
+                                Another huge addition by Objective-CMAS is <em>structures</em>, or structs, in SIMAS.
+                                <br>
+                                Structs are a huge deal because you can now create grouped variables hassle-free.
+                                <br>
+                                Simply define a struct with:
+                                <pre><code>struct [name];</code></pre>
+                                and declare variables with 
+                                <code>[type] [membername]; (or) new [structname] [membername];</code>
+                                and close it off with:
+                                <pre><code>end struct;</code></pre>
+                                To instantiate your new struct, simply use: 
+                                <pre><code>new [structname] [name];</code></pre> 
+                                which will create a new copy of the 
+                                defined structure, bound to the specified name.
+                                <br>
+                                To access members of the struct, simply use: 
+                                <pre><code>[instancename]->[membername]</code></pre>
+                                to get the variable assigned to that member.
+                                <br>
+                                (PS: you can have nested struct members, which can have member access chained with multiple -> operators!)
+                            </p>
+                            <h2>Extensibility</h2>
+                            <p>
+                                Objective-CMAS is <em>very</em> extensible, with a headlining feature being <strong>library support</strong>.
+                                <br>
+                                Libraries are now supported, with libraries being able to add new block types (like functions or structs are), 
+                                new variable types (like lists!), and new instructions (with optional namespacing :3).
+                                <br>
+                                Libraries are loaded with the .bundle format provided by Mac OS X, and they automatically hook into your <em>principal class</em>
+                                to automatically run your initialiser code.
+                                <br>
+                                Creating a library is as simple as using the provided methods & macros in the SIMAS Runtime (SIMASRuntime.h), 
+                                linking against the SIMAS Runtime dylib, and then compiling as a .bundle!
+                                <br>
+                                One compiled, importing it is as simple as typing:
+                                <pre><code>utilising "[library path]";</code></pre>
+                                or
+                                <code>utilising "[library path]" as "[namespace prefix]";</code>
+                                Simple as!
+                            </p>
+                        </div>
+                        <div class="container info-card">
+                            <h1>Downloads</h1>
+                            <p>
+                                <a href="https://github.com/tuvalutorture/objective-cmas-gui">Click Here</a> to download the source code for Objective-CMAS for Mac OS X.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </main>
         </div>
 

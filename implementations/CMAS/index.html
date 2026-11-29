@@ -7,7 +7,28 @@
         <link rel="stylesheet" href="/css/style.css">
         <link rel="stylesheet" href="/css/nav.css">
         <link rel="icon" href="/assets/favicon.ico">
-        <title>SIMAS</title>
+        <style type="text/css">                       
+            #simas-blurbs {
+                align-items: center;
+                width: 100%;
+            }
+
+            .info-card {
+                border: 5px solid darkgreen;
+                border-radius: 20px;
+                margin-top: 20px;
+                padding: 15px;
+                padding-top: 5px;
+                margin-bottom: 20px;
+                width: 50vw;
+            }
+
+            .info-card h1 {
+                margin-bottom: -10px;
+                font-size: 24px;
+            }
+        </style>
+        <title>CMAS</title>
     </head>
 
     <body>
@@ -17,7 +38,48 @@
 
         <div id="stuffs">
             <main class="container">
-
+                  <div style="text-align: center;">
+                    <h1 class="page-heading">CMAS</h1>
+                    <p style="font-size: 22px;">The second version, forged from scraps into a full interpreter.</p>
+                    <hr>
+                    <div class="container fades-in" id="simas-blurbs">
+                        <div class="container info-card">
+                            <h1>The Story</h1>
+                            <p>
+                                I am tuvalutorture, and I wrote the original version of CMAS in about four days at the age of 14, as an exercise to learn the C programming language.<br>
+                                And let me tell you, that first implementation was... not pretty.<br>
+                                So I improved upon it! I learned more about C, I learned how to do this and that, and the implementation grew into a proper version of SIMAS, 
+                                even outmatching the contemporary version of SIMASJS at some points.<br>
+                                At this point in time, CMAS (at least the current version :>) is abandoned. I have zero intentions of updating it, and as such
+                                should not be used as your first choice of implementation.<br>
+                                However, I do have to say this: I learned a <em>lot</em> in the process of making CMAS, and it is one of the principal reasons why I
+                                am the programmer I am today.<br>
+                                If you want a better version of SIMAS, may I suggest <a href="/implementations/Objective-CMAS/">Objective-CMAS</a>?<br>
+                                Objective-CMAS was built with the experience from CMAS, and as such, is a much better implementation.
+                            </p>
+                        </div>
+                        <div class="container info-card">
+                            <h1>Why you <em>shouldn't</em> (or should!) use CMAS</h1>
+                            <p>
+                                Why would I willingly say <em>"Don't use my language!"</em>?<br>
+                                Because CMAS is not for the vast majority of users.<br>
+                                CMAS suffers from multiple issues, such as general instability, bad memory management, poor handling of malformed input, and more.<br>
+                                All of these issues are major issues with CMAS that are unavoidable with the current way it's written,
+                                and as such is not a good implementation to use as an end user. <br>
+                                <strong>However</strong>, for developers, it may serve well. 
+                                CMAS is written in pure ANSI C (C89/C90), meaning it is able to compile almost <em>anywhere</em> with zero issue.
+                                <br>
+                                Additionally, if one were to adapt the language from its source, rather than using it at face value, you could theoretically integrate it into your own C projects. 
+                            </p>
+                        </div>
+                        <div class="container info-card">
+                            <h1>Downloads</h1>
+                            <p>
+                                <a href="https://github.com/tuvalutorture/SIMAS">Click Here</a> to download the source code for CMAS, compilable for anything supporting ANSI C.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </main>
         </div>
 

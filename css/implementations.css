@@ -99,6 +99,6 @@
 
 @media (max-width: 768px) {
     .implementation-card {
-        width: 100%;
+        width: 75dvw;
     } 
 }
