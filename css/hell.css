@@ -7,6 +7,11 @@
     background: none;
 }
 
+#nav-heading {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
 #lang-name::after {
     content: "YOU ARE IN HELL";
 }
@@ -30,10 +35,24 @@
     color: maroon;
 }
 
+@keyframes entrance {
+  0% {
+    filter: blur(0px);
+  } 
+  
+  10% {
+    filter: blur(10px);
+  }
+
+  100% {
+    filter: blur(0px);
+  }
+}
+
 body {
     font-family: 'Times New Roman', Times, serif;
     background: linear-gradient(#000000, #780606);
-    animation: none;
+    animation: 5s entrance;
 }
 
 main {
@@ -51,7 +70,6 @@ main {
         content: "⛤";
     }
 }
-
 
 @media (max-width: 768px) {
     #nav-links.open {
