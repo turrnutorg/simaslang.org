@@ -94,6 +94,10 @@
                         For information on what instructions are available and how to use them, please check out
                         <a href="/docs/">the documentation</a>. <br>
                         This demo is written in JavaScript <small>(though is separate from SIMASJS)</small>.
+                        <br>
+                        This demo does not support file operations (read, write, writev, et cetera).
+                        <br>
+                        This demo does not support using SIMAS libraries (utilising / utilising as) or SIMAS imports (import).
                     </p>
                 </div>
             </main>
@@ -117,6 +121,12 @@
             .then(response => response.text())
             .then(data => {
                 document.getElementById('footer-placeholder').innerHTML = data;
+            });
+
+            registerOps();
+
+            document.getElementById("simas-input").addEventListener("keydown", (event) => {
+                if (event.key === "Enter") setInput();
             });
 
             document.getElementById("simas-run").addEventListener("click", runDemo);
