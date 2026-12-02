@@ -26,7 +26,9 @@
     top: 0;
     display: flex;
     align-items: center;
+    position: sticky;
     justify-content: space-between;
+    z-index: 10;
 }
 
 #navbar ul {
@@ -118,6 +120,16 @@
 
   #nav-heading {
     width: 99%;
+  }
+}
+
+.burger-blur {
+  filter: blur(10px);
+}
+
+@media (min-width: 769px) {
+  .burger-blur {
+    filter: blur(0px) !important; /* my god. it can't be! AN ACTUAL USE FOR !important !? preposterous */
   }
 }
 

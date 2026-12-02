@@ -59,7 +59,7 @@ class SIMASVariable {
             this.writeProtectTriggered = true;
             return;
         }
-
+        this.value = data;
     }
 
     get number() {
@@ -124,14 +124,15 @@ class SIMASVariable {
         if (struct == undefined) return struct;
         let idx = 1;
         let member = undefined;
-        do {
-            let memberName = tokens[idx++];
+        for (; idx < tokens.length; idx++) {
+            let memberName = tokens[idx];
             member = struct.children.get(memberName);
             if (member == undefined) {
                 log(`Struct member ${memberName} is not a valid member of struct ${tokens[0]}, of type ${struct.type}.`);
                 return null;
             }
-        } while (member == undefined);
+            if (!(member instanceof SIMASBlock)) break; // actual var found
+        };
         return member;
     }
 
@@ -231,7 +232,7 @@ class SIMASBlock {
                 }
                 const newBlock = SIMASBlock.parseBlocks(i, inst.operation.name);
                 if (newBlock == null) return null; 
-                newBlock.parent = this;
+                newBlock.parent = block;
                 block.children.set(i, newBlock);
                 i = newBlock.end;
             } else if (inst.operation.name === "end") {
@@ -303,13 +304,32 @@ class SIMASRuntime {
     }
 
     pushStack(block) {
-        this.stack.push({
+        const frame = {
             variables: new Map(),
             structs: new Map(),
-            parent: block.parent,
+            parent: this.stack[this.stack.length - 1],
             associated: block,
             child: null
-        });
+        };
+        frame.parent.child = frame;
+        this.stack.push(frame);
+    }
+
+    popStack() {
+        const frame = this.stack.pop();
+        frame.parent.child = null;
+    }
+
+    removeFromStack(frame) {
+        const idx = this.stack.findIndex(f => f == frame);
+        this.stack.splice(idx, 1);
+        let child = frame.child;
+        while (child) {
+            this.removeFromStack(child);
+            child.parent.child = null;
+            child = child.child;
+        }
+        frame.parent.child = null;
     }
 
     finishRunning() {
@@ -465,6 +485,11 @@ async function endBlock(args) {
     return true;
 }
 
+async function heavensAbove(args) {
+    window.location.href = "/heaven/";
+    return true;
+}
+
 function registerOps() {
     blockBehaviours.set("", {
         blacklist: new Set(["ret"]),
@@ -505,4 +530,5 @@ function registerOps() {
     new SIMASOperation("printc", printc, 1, 1, makeClassifications(["literalString"]));
     new SIMASOperation("end", endBlock, 1, 1);
     new SIMASOperation("block", blockThings, 0, 0);
+    new SIMASOperation("heaven", heavensAbove, 0, 0);
 }

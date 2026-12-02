@@ -13,22 +13,6 @@
   animation: fadeIn 0.8s ease-in forwards;
 }
 
-@keyframes blur {
-  from {
-    filter: blur(0px);
-  } to {
-    filter: blur(10px);
-  }
-}
-
-.blur {
-  animation: 0.5s blur forwards;
-}
-
-.deblur {
-  animation: 0.5s blur reverse;
-}
-
 @font-face {
   font-family: Calbiri; /* intentional typo */
   src: url('/assets/calibri.ttf') format('truetype'); /* believe it or not, macOS doesnt have calibri built in! crazy i know */
@@ -54,6 +38,7 @@ html, body {
   flex: 1;
   align-items: center;
   justify-content: space-evenly;
+  z-index: 0;
 }
 
 main {
