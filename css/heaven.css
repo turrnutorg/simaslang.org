@@ -21,12 +21,6 @@ body {
     color: rgb(202, 202, 202);
 }
 
-@media (max-width: 320px) {
-    #lang-name::after {
-        content: "😃";
-    }
-}
-
 @media (max-width: 768px) {
     #nav-links.open {
         background: none;
