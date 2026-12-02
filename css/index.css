@@ -27,3 +27,45 @@
 hr {
     width: 100%;
 }
+
+#demo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#simas-output, #simas-input {
+    width: 100%;
+    margin: 10px;
+    padding-right: 12px;
+    padding-left: 12px;
+    border: 1px solid #333;
+}
+
+#simas-output {
+    padding-top: 9px;
+    padding-bottom: 9px;
+}
+
+#simas-run {
+    width: 100%;
+    margin: 22px;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+#code-editor { /* copied from google as well */
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    tab-size: 4;
+    white-space: pre;
+    overflow-x: auto;
+    padding: 12px;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #333;
+    border-radius: 6px;
+    width: 100%;
+}
