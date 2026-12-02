@@ -306,7 +306,9 @@ class SIMASRuntime {
         this.stack.push({
             variables: new Map(),
             structs: new Map(),
-            parent: block
+            parent: block.parent,
+            associated: block,
+            child: null
         });
     }
 
@@ -454,7 +456,12 @@ async function blockThings(args) {
 }
 
 async function endBlock(args) {
-
+    let block = runtimeState.stack[runtimeState.stack.length - 1];
+    if (!block) {
+        log("Well... this is embarassing. The runtime just tried to end a non-existent block. Sorry!");
+        return false;
+    }
+    block.associated.behaviour.onEnd(block);
     return true;
 }
 
@@ -465,6 +472,7 @@ function registerOps() {
         cleanup: (block) => {},
         onRegister: (block) => {return block;},
         onEnter: (block) => {},
+        onEnd: (block) => {},
         nestable: false
     });
     blockBehaviours.set("fun", {
@@ -473,6 +481,7 @@ function registerOps() {
         cleanup: (block) => {},
         onRegister: (block) => {return block;},
         onEnter: (block) => {},
+        onEnd: (block) => {},
         nestable: false
     });
     blockBehaviours.set("block", {
@@ -481,6 +490,7 @@ function registerOps() {
         cleanup: (block) => {runtimeState.stack.splice(runtimeState.stack.findIndex(block), 1);},
         onRegister: (block) => {return block;},
         onEnter: (block) => {},
+        onEnd: (block) => {},
         nestable: true
     });
     blockBehaviours.set("struct", {
@@ -489,6 +499,7 @@ function registerOps() {
         cleanup: (block) => {},
         onRegister: (block) => {return block;},
         onEnter: (block) => {},
+        onEnd: (block) => {},
         nestable: false
     });
     new SIMASOperation("printc", printc, 1, 1, makeClassifications(["literalString"]));

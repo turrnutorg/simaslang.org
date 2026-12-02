@@ -1,0 +1,71 @@
+<!--  -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/nav.css">
+        <link rel="icon" href="/assets/favicon.ico">
+        <link rel="stylesheet" href="/css/blurbs.css">
+        <title>QDMAS</title>
+    </head>
+
+    <body>
+        <div id="navbar-placeholder">
+            
+        </div>
+
+        <div id="stuffs">
+            <main class="container">
+                  <div style="text-align: center;">
+                    <h1 class="page-heading">QDMAS</h1>
+                    <p style="font-size: 22px;">The demo on this website!.</p>
+                    <hr>
+                    <div class="container fades-in" id="simas-blurbs">
+
+                        <div class="container info-card">
+                            <h1>The Story</h1>
+                            <p>
+                                I am tuvalutorture, and I authored the demo for this website :D<br>
+                                The demo is named QDMAS, or "quick n' dirty" SIMAS, representing the philosophy I took when writing this demonstration.<br>
+                                QDMAS is not meant to be a particularly robust nor impressive version of SIMAS; rather, it is designed for one thing: to demonstrate SIMAS and all of its capabilities.<br>
+                                As such, it was written quite quickly (a couple o' days), with much caution thrown to the wind (though I promise it shoudln't crash XD)<br>
+                                QDMAS, not to be confused with <a href="/implementations/SIMASJS/">SIMASJS</a>, is written in JavaScript, which allowed me to quickly write it (as well as integrate it with the site).<br>
+                                Furthermore, the code is primarily based off of the code for <a href="/implementations/Objective-CMAS/">Objective-CMAS</a>, another SIMAS implementation I wrote.<br>
+                                QDMAS supports most features of SIMAS; though lacks features relating to files.
+                            </p>
+                        </div>
+                        <div class="container info-card">
+                            <h1>Downloads</h1>
+                            <p>
+                                <a href="https://github.com/turrnutorg/simaslang.org">Click Here</a> to download the source code for this very website! (includes the demo source code)<br>
+                                Alternatively, go to <a href="/#demo">the home page</a> to try the demo for yourself!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer id="footer-placeholder">
+
+        </footer>
+
+        <script src="/ecmascript/nav.js"></script>
+        <script defer>
+            fetch('/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+                awaken();
+            });
+
+            fetch('/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            });
+        </script>
+    </body>
+</html>

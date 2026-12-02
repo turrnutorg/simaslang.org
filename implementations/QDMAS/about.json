@@ -1,0 +1,9 @@
+{
+    "name": "QDMAS",
+    "description": "The demo on this very website! Named QDMAS for \"quick n' dirty SIMAS\", it's a complete ground-up implementation of SIMAS in JavaScript (not to be confused with the original SIMAS in JS, SIMASJS) based on Objective-CMAS, designed to demonstrate the capabilities of SIMAS, sans any installation.",
+    "logo": "simas.png",
+    "langlogo": "jslang.png",
+    "lang": "JavaScript",
+    "website": "/implementations/QDMAS",
+    "creator": "tuvalutorture"
+}
