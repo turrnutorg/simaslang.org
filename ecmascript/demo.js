@@ -215,6 +215,7 @@ class SIMASBlock {
     }
     
     static parseBlocks(pc, type) {
+        console.log("e");
         const block = new SIMASBlock(pc, type);
         const instructions = runtimeState.instructions;
         let i = 0;
@@ -294,7 +295,7 @@ class SIMASRuntime {
         for (; this.programCounter < this.instructions.length; this.programCounter++) {
             let result = await this.instructions[this.programCounter].execute();
             if (result !== true) {
-                log(`Failed instruction: ${this.instructions.toString()}`);
+                log(`Failed instruction: ${this.instructions[this.programCounter].toString()}`);
                 break;
             }
         }
@@ -447,7 +448,8 @@ async function blockThings(args) {
         log("Well... this is embarassing. The runtime just tried to enter a non-existent block. Sorry!");
         return false;
     }
-
+    runtimeState.stack.push(block);
+    block.behaviour.onEnter(block);
     return true;
 }
 
