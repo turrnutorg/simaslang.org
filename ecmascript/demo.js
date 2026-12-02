@@ -1,10 +1,21 @@
 "use strict";
 
+/*
+    QDMAS - quick n' dirty SIMAS
+    demo for SIMAS written by tuvalutorture, made for simaslang.org 
+    based off tuvalutorture's Objective-CMAS architecture
+    but without like
+    all the extensibility provided by the objective-cmas runtime
+    behaviours may differ from SIMASJS
+    this file & its code is free to use so long as you keep this comment block
+*/ 
+
 const output = document.getElementById("simas-output");
 const input = document.getElementById("simas-input");
 const operations = new Map();
-const types = new Set();
-const blockTypes = new Set();
+const types = new Set(["num", "bool", "str"]);
+const blockTypes = new Set(["block", "fun", "struct"]);
+const blockBehaviours = new Map();
 let inputBuffer = null;
 let inputPromise = null; // a resolver for a promise
 let runtimeState = null;
@@ -31,9 +42,16 @@ async function waitForInput() {
 }
 
 class SIMASVariable {
-   constructor(value, type) {
+   constructor(value, type, name) {
         this.value = value;
         this.type = type;
+        this.writable = true;
+    }
+
+    set data(data) {
+        if (!this.writable) {
+            log("You have tried to assign a v");
+        }
     }
 
     get number() {
@@ -59,12 +77,44 @@ class SIMASVariable {
         }
     }
 
+    static createImmutable(variable) {
+
+    }
+
     setAsType(value, type) {
 
     }
 
-    static forName(name) {
+    static varFromName(name) {
+        let variable = undefined;
+        for (let i = runtimeState.stack.length - 1; i >= 0 && variable == undefined; i++) variable = runtimeState.stack[i].variables.get(name);
+        return variable;
+    }
 
+    static structMemberFromName(name) {
+        const tokens = name.split("->");
+        if (tokens[tokens.length - 1] === "") {
+            log(`Struct member names (${name}) may not be empty.`);
+            return null;
+        }
+        let struct = undefined;
+        for (let i = runtimeState.stack.length - 1; i >= 0 && struct == undefined; i++) struct = runtimeState.stack[i].structs.get(tokens[0]);
+        if (struct == undefined) return struct;
+        let idx = 1;
+        let member = undefined;
+        do {
+            let memberName = tokens[idx++];
+            member = struct.children.get(memberName);
+            if (member == undefined) {
+                log(`Struct member ${memberName} is not a valid member of struct ${tokens[0]}, of type ${struct.type}.`);
+                return null;
+            }
+        } while (member == undefined);
+        return member;
+    }
+
+    static forName(name) {
+        return name.includes("->") ? SIMASVariable.structMemberFromName(name) : SIMASVariable.varFromName(name);
     }
 }
 
@@ -106,7 +156,7 @@ class SIMASOperation {
         }
 
         for (let i = 0; i < args.length; i++) {
-            if (!this.argumentClassifications[i].has(args[i].classification)) {
+            if (this.argumentClassifications[i] != undefined && !this.argumentClassifications[i].has(args[i].classification)) {
                 const allowed = [...this.argumentClassifications[i]];
                 log(`For instruction ${this.name}, only arguments of type ${allowed.join(", ")} are allowed, you provided an argument of type ${args[i].classification} with argument "${args[i].argument}".`);
                 return null;
@@ -114,6 +164,56 @@ class SIMASOperation {
         }
 
         return new SIMASInstruction(this, args);
+    }
+}
+
+// structs will store children members in children since nothing can be nested inside structs
+class SIMASBlock {
+    constructor(programCounter, type) {
+        this.labels = new Map();
+        this.children = new Map();
+
+        this.start = programCounter;
+        this.end = 0; // sentinel
+
+        this.isRoot = type === "";
+        this.type = type;
+        this.behaviour = blockBehaviours.get(type);
+    }
+    
+    static parseBlocks(pc, type) {
+        const block = new SIMASBlock(pc, type);
+        const instructions = runtimeState.instructions;
+        let i = 0;
+        for (i = programCounter + Number(!block.isRoot); i < instructions.length; i++) {
+            const inst = instructions[i];
+            if (inst.operation.name !== "end" && ((block.behaviour.blacklist && block.behaviour.blacklist.has(inst.operation.name)) || (block.behaviour.whitelist && !block.behaviour.whitelist.has(inst.operation.name)))) {
+                log(`Instruction ${inst.operation.name} is not allowed in blocks of type ${block.type}.`);
+                return null;
+            } else if (blockTypes.has(inst.operation.name)) {
+                if (!block.behaviour.nestable && !block.isRoot) {
+                    log(`Blocks of type ${block.type} cannot be nested within other blocks.`);
+                    return null;
+                }
+                const newBlock = SIMASBlock.parseBlocks(i, inst.operation.name);
+                if (newBlock == null) return null; 
+            } else if (inst.operation.name === "end") {
+                if (block.isRoot) {
+                    log("An 'end' instruction has occured without being within a block.");
+                    return null;
+                } else if (inst.arguments.args[0].argument.toLowerCase() !== block.type) {
+                    log(`A block of type ${block.type} was improperly ended with an end for type ${inst.arguments.args[0].argument.toLowerCase()}.`);
+                    return null;
+                }
+                return block.behaviour.onRegister(block); // returns either null, if an issue, or the block itself
+            }
+        }
+
+        if (!block.isRoot) {
+            log(`A block of type ${block.type} was not properly paired with a matching "end ${block.type};".`);
+            return null;
+        }
+        return block;
     }
 }
 
@@ -139,11 +239,13 @@ class SIMASRuntime {
             if (instruction == null) return null;
             instructions.push(instruction);
         }
+        this.blockMap = new Map(); // indexed with programCounter
 
         this.instructions = instructions;
+        this.stack = [];
+        this.baseBlock = null;
 
-        this.stack = this.stack;
-        
+        this.functions = new Map();
 
         this.programCounter = 0;
 
@@ -155,9 +257,20 @@ class SIMASRuntime {
     async run() {
         for (; this.programCounter < this.instructions.length; this.programCounter++) {
             let result = await this.instructions[this.programCounter].execute();
-            if (result !== true) break;
+            if (result !== true) {
+                
+                break;
+            }
         }
         this.finishRunning();
+    }
+
+    pushStack(block) {
+        this.stack.push({
+            variables: new Map(),
+            structs: new Map(),
+            parent: block
+        });
     }
 
     finishRunning() {
@@ -205,8 +318,8 @@ function verifyName(name) {
     if (types.has(lower)) return "Names cannot be the same as a type.";
     if (lower === "true" || lower === "false") return "Names may not be \"true\" or \"false\".";
     if (lower === "in") return "The \"in\" name is reserved by SIMAS for input.";
-    if (isNaN(Number.parseFloat(lower))) return "Names may not start with a number.";
-    if (/[^a-zA-Z0-9]/.test(str)) return "Names must only consist of alphanumeric characters."; // again, regex copied from google cause fuuuuuck regex
+    if (!isNaN(Number.parseFloat(lower))) return "Names may not start with a number.";
+    if (/[^a-zA-Z0-9]/.test(name)) return "Names must only consist of alphanumeric characters."; // again, regex copied from google cause fuuuuuck regex
     return true;
 }
 
@@ -244,8 +357,7 @@ function parser(inputStr) { // back to human written code because i know how to 
                 argument: arg,
                 classification: classifyArgument(arg)
             };
-            if (arg.length > 2 && tokens[i].classification === "literalString") tokens[i].argument = arg.substring(1, arg.length - 2);
-            else if (tokens[i].classification === "literalString") tokens[i].argument = "";
+            if (arg.length >= 2 && tokens[i].classification === "literalString") tokens[i].argument = arg.substring(1, arg.length - 1);
         }
         instructions.push(tokens);
     });
@@ -275,6 +387,7 @@ async function runDemo() {
     output.innerText = null;
     runtimeState = new SIMASRuntime(document.getElementById("code-editor").value);
     if (!runtimeState.greatSuccess) { runtimeState = null; return; }
+    runtimeState.baseBlock = new SIMASBlock(0, "");
     await runtimeState.run();
 }
 
@@ -291,8 +404,36 @@ function registerOps() {
     types.add("num");
     types.add("bool");
     types.add("str");
+    blockBehaviours.set("", {
+        blacklist: new Set(["ret"]),
+        whitelist: null,
+        cleanup: (block) => {},
+        onRegister: (block) => {},
+        nestable: false
+    });
     blockTypes.add("fun");
+    blockBehaviours.set("fun", {
+        blacklist: null,
+        whitelist: null,
+        cleanup: (block) => {},
+        onRegister: (block) => {},
+        nestable: false
+    });
     blockTypes.add("block");
+    blockBehaviours.set("block", {
+        blacklist: new Set(["ret"]),
+        whitelist: null,
+        cleanup: (block) => {runtimeState.stack.splice(runtimeState.stack.findIndex(block), 1);},
+        onRegister: (block) => {},
+        nestable: true
+    });
     blockTypes.add("struct");
+    blockBehaviours.set("struct", {
+        blacklist: null,
+        whitelist: new Set([...types, "new"]),
+        cleanup: (block) => {},
+        onRegister: (block) => {},
+        nestable: false
+    });
     new SIMASOperation("printc", printc, 1, 1, makeClassifications(["literalString"]));
 }
