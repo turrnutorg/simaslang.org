@@ -109,7 +109,8 @@ class SIMASVariable {
 
     static varFromName(name, make) {
         let variable = undefined;
-        for (let i = runtimeState.stack.length - 1; i >= 0 && variable == undefined; i++) variable = runtimeState.stack[i].variables.get(name);
+        console.log(runtimeState.stack);
+        for (let i = runtimeState.stack.length - 1; i >= 0 && variable == undefined; i--) variable = runtimeState.stack[i].variables.get(name);
         return variable ?? (make == true ? SIMASVariable.makeVar(null, null, name) : undefined);
     }
 
@@ -120,7 +121,7 @@ class SIMASVariable {
             return null;
         }
         let struct = undefined;
-        for (let i = runtimeState.stack.length - 1; i >= 0 && struct == undefined; i++) struct = runtimeState.stack[i].structs.get(tokens[0]);
+        for (let i = runtimeState.stack.length - 1; i >= 0 && struct == undefined; i--) struct = runtimeState.stack[i].structs.get(tokens[0]);
         if (struct == undefined) return struct;
         let idx = 1;
         let member = undefined;
@@ -137,7 +138,7 @@ class SIMASVariable {
     }
 
     static async forName(name, make) {
-        return name.toLowerCase() === "in" ? (await waitForInput()) : (name.includes("->") ? SIMASVariable.structMemberFromName(name) : SIMASVariable.varFromName(name, make));
+        return name.toLowerCase() === "in" ? (SIMASVariable.createImmutable(await waitForInput(), "str")) : (name.includes("->") ? SIMASVariable.structMemberFromName(name) : SIMASVariable.varFromName(name, make));
     }
 }
 
@@ -244,7 +245,7 @@ class SIMASBlock {
                     return null;
                 }
                 block.end = i;
-                return block.behaviour.onRegister(block); // returns either null, if an issue, or the block itself
+                return block.behaviour.onRegister(block, inst.args); // returns either null, if an issue, or the block itself
             }
         }
 
@@ -307,11 +308,12 @@ class SIMASRuntime {
         const frame = {
             variables: new Map(),
             structs: new Map(),
-            parent: this.stack[this.stack.length - 1],
+            parent: block.isRoot ? null : this.stack[this.stack.length - 1],
             associated: block,
-            child: null
+            child: null,
+            data: null
         };
-        frame.parent.child = frame;
+        if (frame.parent) frame.parent.child = frame;
         this.stack.push(frame);
     }
 
@@ -321,6 +323,10 @@ class SIMASRuntime {
     }
 
     removeFromStack(frame) {
+        if (frame == null || frame == undefined || frame.parent == null || frame.parent.block.isRoot) {
+            this.stack = [];
+            this.pushStack(this.baseBlock);   
+        }
         const idx = this.stack.findIndex(f => f == frame);
         this.stack.splice(idx, 1);
         let child = frame.child;
@@ -447,25 +453,22 @@ async function runDemo() {
     output.innerText = null;
     runtimeState = new SIMASRuntime(document.getElementById("code-editor").value);
     if (!runtimeState.greatSuccess || (runtimeState.baseBlock = SIMASBlock.parseBlocks(0, "")) == null) { runtimeState = null; return; }
-    runtimeState.stack.push(runtimeState.baseBlock);
+    runtimeState.pushStack(runtimeState.baseBlock);
     await runtimeState.run();
 }
 
-async function printc(args) {
-    printout(args[0].argument);
+async function printv(args) {
+    const variable = await SIMASVariable.forName(args[0].argument);
+    if (variable == undefined || variable == null) {
+        log(`The printer cannot magically conjure up variable ${args[0].argument}.`);
+        return false;
+    } 
+    printout(variable.string);
     return true;
 }
 
-async function print(args) {
-    
-}
-
-function getBlock() {
-    return runtimeState.stack[runtimeState.stack.length - 1].children.get(runtimeState.programCounter);
-}
-
 async function blockThings(args) {
-    let block = getBlock();
+    let block = runtimeState.stack[runtimeState.stack.length - 1].block.children.get(runtimeState.programCounter);
     if (!block) {
         log("Well... this is embarassing. The runtime just tried to enter a non-existent block. Sorry!");
         return false;
@@ -486,8 +489,32 @@ async function endBlock(args) {
 }
 
 async function heavensAbove(args) {
-    window.location.href = "/heaven/";
+
+}
+
+function makeJump(name) {
+    let frame = runtimeState.stack[runtimeState.stack.length - 1];
+    let label = undefined;
+    let notRoot = false;
+    do {
+        notRoot = !frame.block.isRoot;
+        label = frame.associated.labels.get(name);
+        if (label == undefined && notRoot) {
+            let parent = frame.parent;
+            runtimeState.removeFromStack(frame);
+            frame = parent;
+        }
+    } while ((frame != null && notRoot) && label == undefined);
+    if (label == undefined) {
+        log(`Label ${name} cannot be found.`);
+        return false;
+    }
+    runtimeState.programCounter = label;
     return true;
+}
+
+async function jump(args) {
+
 }
 
 function registerOps() {
@@ -495,7 +522,7 @@ function registerOps() {
         blacklist: new Set(["ret"]),
         whitelist: null,
         cleanup: (block) => {},
-        onRegister: (block) => {return block;},
+        onRegister: (block, args) => {return block;},
         onEnter: (block) => {},
         onEnd: (block) => {},
         nestable: false
@@ -503,32 +530,38 @@ function registerOps() {
     blockBehaviours.set("fun", {
         blacklist: null,
         whitelist: null,
-        cleanup: (block) => {},
-        onRegister: (block) => {return block;},
-        onEnter: (block) => {},
-        onEnd: (block) => {},
+        cleanup: (block) => {
+            let theFunc = runtimeState.stack.findLastIndex((frame) => frame.block == block);
+            
+        },
+        onRegister: (block, args) => {return block;},
+        onEnter: (block) => {runtimeState.programCounter = block.end;},
+        onEnd: (block) => {runtimeState.programCounter = block.start;},
         nestable: false
     });
     blockBehaviours.set("block", {
         blacklist: new Set(["ret"]),
         whitelist: null,
-        cleanup: (block) => {runtimeState.stack.splice(runtimeState.stack.findIndex(block), 1);},
-        onRegister: (block) => {return block;},
+        cleanup: (block) => {},
+        onRegister: (block, args) => {return block;},
         onEnter: (block) => {},
-        onEnd: (block) => {},
+        onEnd: (block) => {runtimeState.removeFromStack(runtimeState.stack[runtimeState.stack.length - 1]);}, // should be the last
         nestable: true
     });
     blockBehaviours.set("struct", {
         blacklist: null,
         whitelist: new Set([...types, "new"]),
         cleanup: (block) => {},
-        onRegister: (block) => {return block;},
+        onRegister: (block, args) => {return block;},
         onEnter: (block) => {},
         onEnd: (block) => {},
         nestable: false
     });
-    new SIMASOperation("printc", printc, 1, 1, makeClassifications(["literalString"]));
+    new SIMASOperation("printc", async () => {printout(args[0].argument); return true;}, 1, 1, makeClassifications(["literalString"]));
+    new SIMASOperation("print", printv, 1, 1, makeClassifications(["symbolName", "input"]));
+    new SIMASOperation("println", async () => {printout("\n"); return true;}, 0, 0);
+    new SIMASOperation("prints", async () => {printout(" "); return true;}, 0, 0);
     new SIMASOperation("end", endBlock, 1, 1);
     new SIMASOperation("block", blockThings, 0, 0);
-    new SIMASOperation("heaven", heavensAbove, 0, 0);
+    new SIMASOperation("heaven", async () => {window.location.href = "/heaven/"; return true;}, 0, 0);
 }
