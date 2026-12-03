@@ -97,8 +97,16 @@
     text-align: center;
 }
 
+.page-heading::after {
+    content: "Implementations";
+}
+
 @media (max-width: 768px) {
     .implementation-card {
-        width: 75dvw;
-    } 
+        width: 80dvw;
+    }
+    
+    .page-heading::after {
+        content: "Versions";
+    }
 }

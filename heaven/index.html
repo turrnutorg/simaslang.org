@@ -1,0 +1,54 @@
+<!-- for dominic -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/nav.css">
+        <link rel="stylesheet" href="/css/heaven.css">
+        <link rel="icon" href="/assets/favicon.ico">
+        <title>heaven</title>
+    </head>
+
+    <body>
+        <div id="navbar-placeholder">
+            
+        </div>
+
+        <div id="stuffs">
+            <main class="container">
+                <h1 class="page-heading">congratulations</h1>
+                <p>you made it to heaven</p>
+                <hr style="width: 100%;">
+                <p>take this awesome audio, as consolation for making it to heaven:</p>
+                <!-- only hardcoded web dependency since we're not trying to take a hundred megs on github -->
+                <audio controls>
+                    <source src="https://simaslang.org/hard%20to%20concatenate.mp3" type="audio/mpeg">
+                </audio>
+                <p>this page was made by Xander Gomez (aka tuvalutorture).</p>
+                <p>mayhaps consider contributing to SIMAS, since you made it this far?</p>
+            </main>
+        </div>
+
+        <footer id="footer-placeholder">
+
+        </footer>
+
+        <script src="/ecmascript/nav.js"></script>
+        <script defer>
+            fetch('/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-placeholder').innerHTML = data;
+                awaken();
+            });
+
+            fetch('/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            });
+        </script>
+    </body>
+</html>

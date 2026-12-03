@@ -1,0 +1,19 @@
+#simas-blurbs {
+    align-items: center;
+    width: 100%;
+}
+
+.info-card {
+    border: 5px solid darkgreen;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px;
+    padding-top: 5px;
+    margin-bottom: 20px;
+    width: 70vw;
+}
+
+.info-card h1 {
+    margin-bottom: -10px;
+    font-size: 24px;
+}

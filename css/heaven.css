@@ -1,0 +1,32 @@
+#navbar, footer {
+    background: none;
+    color: rgb(202, 202, 202);
+}
+
+#nav-heading {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#lang-name::after {
+    content: "heaven";
+}
+
+#logo {
+    display: none;
+}
+
+body {
+    background: linear-gradient(#434, #fff);
+    color: rgb(202, 202, 202);
+}
+
+@media (max-width: 768px) {
+    #nav-links.open {
+        background: none;
+    }
+
+    #lang-name::after {
+        content: "heaven";
+    }
+}

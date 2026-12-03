@@ -7,32 +7,7 @@
         <link rel="stylesheet" href="/css/style.css">
         <link rel="stylesheet" href="/css/nav.css">
         <link rel="icon" href="/assets/favicon.ico">
-        <style type="text/css">                       
-            #simas-blurbs {
-                align-items: center;
-                width: 100%;
-            }
-
-            .info-card {
-                border: 5px solid darkgreen;
-                border-radius: 20px;
-                margin-top: 20px;
-                padding: 15px;
-                padding-top: 5px;
-                margin-bottom: 20px;
-                width: 50vw;
-            }
-
-            .info-card h1 {
-                margin-bottom: -10px;
-                font-size: 24px;
-            }
-
-            .info-card h2 {
-                margin-bottom: -10px;
-                font-size: 18px;
-            }
-        </style>
+        <link rel="stylesheet" href="/css/blurbs.css">
         <title>Objective-CMAS</title>
     </head>
 
@@ -119,7 +94,7 @@
                                 defined structure, bound to the specified name.
                                 <br>
                                 To access members of the struct, simply use: 
-                                <pre><code>[instancename]->[membername]</code></pre>
+                                <code>[instancename]->[membername]</code>
                                 to get the variable assigned to that member.
                                 <br>
                                 (PS: you can have nested struct members, which can have member access chained with multiple -> operators!)
@@ -138,7 +113,7 @@
                                 linking against the SIMAS Runtime dylib, and then compiling as a .bundle!
                                 <br>
                                 One compiled, importing it is as simple as typing:
-                                <pre><code>utilising "[library path]";</code></pre>
+                                <code>utilising "[library path]";</code>
                                 or
                                 <code>utilising "[library path]" as "[namespace prefix]";</code>
                                 Simple as!
