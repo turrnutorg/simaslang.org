@@ -4,14 +4,14 @@ async function getImplementations() {
         if (!manifest.ok) throw new Error("uhhh shit failed, " + manifest.status);
         const jason = await manifest.json();
         const items = jason.implementations;
-        let objects = [];
-        for (let i = 0; i < items.length; i++) {
-            const stuff = await fetch("/implementations/" + items[i] + "/about.json");
+        const fetcher = async (index) => {
+            const stuff = await fetch("/implementations/" + items[index] + "/about.json");
             if (!stuff.ok) throw new Error("uhhh shit failed, " + stuff.status);
-            const jason2 = await stuff.json();
-            objects.push(jason2);
-        }
-        return objects;
+            return await stuff.json();
+        } 
+        const promises = [];
+        for (let i = 0; i < items.length; i++) promises.push(fetcher(i));
+        return Promise.all(promises);
     } catch (error) {
         console.error(error);
         return null;
@@ -33,7 +33,7 @@ function makeImplementation(implementation) { // holy FUCKIN WHAT
     const langlogo = document.createElement("img");
     langlogo.setAttribute("src", "/implementations/" + name + "/" + implementation.langlogo);
     langlogo.setAttribute("class", "implementation-lang");
-    const title = document.createElement("h1");
+    const title = document.createElement("h2");
     title.innerText = name;
     element.appendChild(info);
     const intro = document.createElement("div");
@@ -52,7 +52,7 @@ function makeImplementation(implementation) { // holy FUCKIN WHAT
     desc.setAttribute("class", "implementation-description");
     desc.innerHTML = implementation.description;
     const descriptionDiv = document.createElement("div");
-    const descriptionHeader = document.createElement("h2");
+    const descriptionHeader = document.createElement("h3");
     descriptionHeader.innerText = "Description:";
     descriptionDiv.appendChild(descriptionHeader);
     descriptionDiv.appendChild(desc);

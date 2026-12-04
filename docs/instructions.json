@@ -1,0 +1,97 @@
+{
+    "types": [
+        {
+            "name": "num",
+            "description": "An integer or floating point number."
+        },
+        {
+            "name": "bool",
+            "description": "A boolean value (true/false)."
+        },
+        {
+            "name": "str",
+            "description": "A string of characters."
+        }
+    ],
+    "sections": [
+        {
+            "name": "Printing",
+            "description": "Instructions that print to the console. Do your little \"hello, world!\" with these.",
+            "instructions": [
+                {
+                    "name": "printc",
+                    "description": "prints a string constant.",
+                    "notes": [],
+                    "operands": ["the string constant you wish to print."]
+                },
+                {
+                    "name": "print",
+                    "description": "prints the value of a variable, as a string.",
+                    "notes": [],
+                    "operands": ["the variable whose value you wish to print."]
+                }
+            ]
+        },
+        {
+            "name": "Variables",
+            "description": "Instructions that manipulate variables and/or let you see their state.",
+            "instructions": [
+                {
+                    "name": "set [type]",
+                    "description": "sets a variable to the value of a constant OR the data of a variable. creates a variable, if it doesn't exist.",
+                    "notes": [],
+                    "operands": [
+                        "the type of value. autoconverts if necessary.", 
+                        "the name of the variable you wish to assign a value to.", 
+                        "the value you wish to assign, as a constant or variable name."
+                    ]
+                },
+                {
+                    "name": "set in",
+                    "description": "sets a variable to a string with the value of user input. creates a variable, if it doesn't exist",
+                    "notes": [],
+                    "operands": ["the 'in' identifier.", "the name of the variable you wish to assign a value to."]
+                },
+                {
+                    "name": "copy",
+                    "description": "copies the value of one variable to another. creates a variable, if it doesnt exist.",
+                    "notes": [],
+                    "operands": [
+                        "the name of the variable copying from (source, must exist).", 
+                        "the name of the variable copying to (destination, can be a brand new variable)."
+                    ]
+                },
+                {
+                    "name": "conv",
+                    "description": "converts a variable to a different data type in place.",
+                    "notes": [],
+                    "operands": [
+                        "the name of the variable being converted.",
+                        "the new type of the variable and its data."
+                    ]
+                },
+                {
+                    "name": "xchg",
+                    "description": "exchanges the values of two variables (both must exist).",
+                    "notes": [],
+                    "operands": ["the first variable being exchanged.", "the second variable being exchanged."]
+                },
+                {
+                    "name": "type",
+                    "description": "gets the type of a variable and assigns it to a variable as a string. creates a variable, if it doesnt exist.",
+                    "notes": [],
+                    "operands": [
+                        "the variable whose type you wish to retrieve.", 
+                        "the variable whose value you wish to set with the type name (created if needed)."
+                    ]
+                },
+                {
+                    "name": "not",
+                    "description": "reassign a variable with a negated version of itself (converted first to a boolean, if need be).",
+                    "notes": [],
+                    "operands": ["the variable which you wish to negate."]
+                }
+            ]
+        }
+    ]
+}

@@ -44,7 +44,7 @@ html, body {
 main {
   align-items: center;
   height: 100%;
-  max-width: 1024px;
+  max-width: 1024px !important;
   width: 75dvw;
   animation: fadeIn 0.8s ease-in forwards;
   margin: 0;
