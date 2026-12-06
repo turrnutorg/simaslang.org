@@ -13,6 +13,10 @@
   animation: fadeIn 0.8s ease-in forwards;
 }
 
+hr {
+    width: 100%;
+}
+
 @font-face {
   font-family: Calbiri; /* intentional typo */
   src: url('/assets/calibri.ttf') format('truetype'); /* believe it or not, macOS doesnt have calibri built in! crazy i know */

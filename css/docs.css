@@ -1,0 +1,14 @@
+#docs-datatypes {
+    align-items: center;
+    max-width: 100%;
+    width: 100%;
+}
+
+#docs-datatypes .info-card {
+    text-align: center;
+    padding: 0px;
+}
+
+h2 {
+    margin-bottom: -5px;
+}
