@@ -1,0 +1,476 @@
+{
+    "types": [
+        {
+            "name": "num",
+            "description": "An integer or floating point number."
+        },
+        {
+            "name": "bool",
+            "description": "A boolean value (true/false)."
+        },
+        {
+            "name": "str",
+            "description": "A string of characters."
+        }
+    ],
+    "sections": [
+        {
+            "name": "Printing",
+            "description": "Instructions that print to the console. Do your little \"hello, world!\" with these.",
+            "instructions": [
+                {
+                    "name": "printc",
+                    "description": "prints a string constant.",
+                    "notes": [],
+                    "operands": ["the string constant you wish to print."]
+                },
+                {
+                    "name": "print",
+                    "description": "prints the value of a variable, as a string.",
+                    "notes": [],
+                    "operands": ["the variable whose value you wish to print."]
+                },
+                {
+                    "name": "println",
+                    "description": "prints a new line to the console.",
+                    "notes": ["The same result can be achieved with 'printc \"\\n\";'."],
+                    "operands": []
+                },
+                {
+                    "name": "prints",
+                    "description": "prints a blank space to the console.",
+                    "notes": ["The same result can be achieved with 'printc \" \";'."],
+                    "operands": []
+                }
+            ]
+        },
+        {
+            "name": "Variables",
+            "description": "Instructions that manipulate variables and/or let you see their state.",
+            "instructions": [
+                {
+                    "name": "set [type]",
+                    "description": "sets a variable to the value of a constant OR the data of a variable. creates a variable, if it doesn't exist.",
+                    "notes": [],
+                    "operands": [
+                        "the type of value. autoconverts if necessary.", 
+                        "the name of the variable you wish to assign a value to.", 
+                        "the value you wish to assign, as a constant or variable name."
+                    ]
+                },
+                {
+                    "name": "set in",
+                    "description": "sets a variable to a string with the value of user input. creates a variable, if it doesn't exist",
+                    "notes": [],
+                    "operands": ["the 'in' identifier.", "the name of the variable you wish to assign a value to."]
+                },
+                {
+                    "name": "copy",
+                    "description": "copies the value of one variable to another. creates a variable, if it doesn't exist.",
+                    "notes": [],
+                    "operands": [
+                        "the name of the variable copying from (source, must exist).", 
+                        "the name of the variable copying to (destination, can be a brand new variable)."
+                    ]
+                },
+                {
+                    "name": "conv",
+                    "description": "converts a variable to a different data type in place.",
+                    "notes": [],
+                    "operands": [
+                        "the name of the variable being converted.",
+                        "the new type of the variable and its data."
+                    ]
+                },
+                {
+                    "name": "xchg",
+                    "description": "exchanges the values of two variables (both must exist).",
+                    "notes": [],
+                    "operands": ["the first variable being exchanged.", "the second variable being exchanged."]
+                },
+                {
+                    "name": "type",
+                    "description": "gets the type of a variable and assigns it to a variable as a string. creates a variable, if it doesn't exist.",
+                    "notes": [],
+                    "operands": [
+                        "the variable whose type you wish to retrieve.", 
+                        "the variable whose value you wish to set with the type name (created if needed)."
+                    ]
+                },
+                {
+                    "name": "not",
+                    "description": "reassign a variable with a negated version of itself (converted first to a boolean, if need be).",
+                    "notes": [],
+                    "operands": ["the variable which you wish to negate."]
+                }
+            ]
+        },
+        {
+            "name": "Control Flow",
+            "description": "Instructions that control the general flow of a program. Like goto, but actually encouraged.",
+            "instructions": [
+                {
+                    "name": "label",
+                    "description": "declares a label that can be jumped to.",
+                    "notes": [],
+                    "operands": ["the name of the label you wish to declare."]
+                },
+                {
+                    "name": "jump",
+                    "description": "'jumps' to a label (makes the program switch execution to right after the label).",
+                    "notes": [],
+                    "operands": ["the name of the label which you wish to jump to."]
+                },
+                {
+                    "name": "jumpv",
+                    "description": "jumps to a label if a variable evaluates to TRUE.",
+                    "notes": [],
+                    "operands": ["the name of the label which you wish to jump to.", "the name of the variable you wish to evaluate."]
+                },
+                {
+                    "name": "jumpnv",
+                    "description": "jumps to a label if a variable evaluates to FALSE.",
+                    "notes": [],
+                    "operands": ["the name of the label which you wish to jump to.", "the name of the variable you wish to evaluate."]
+                }
+            ]
+        },
+        {
+            "name": "Math (Arithmetic)",
+            "description": "Instructions that perform basic arithmetic on two variables or a variable and a constant.",
+            "instructions": [
+                {
+                    "name": "add",
+                    "description": "add the two value operands together, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from num).", 
+                        "the first operand in the equation (added to), and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand in the equation, being either a variable or a number constant."
+                    ]
+                },
+                {
+                    "name": "sub",
+                    "description": "subtract the two value operands, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from num).", 
+                        "the first operand in the equation (subtracted from), and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand in the equation, being either a variable or a number constant."
+                    ]
+                },
+                {
+                    "name": "mul",
+                    "description": "multiply the two value operands, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from num).", 
+                        "the first operand in the equation (multiplied by), and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand in the equation, being either a variable or a number constant."
+                    ]
+                },
+                {
+                    "name": "div",
+                    "description": "divide the two value operands, assigning the value to OPERAND 2.",
+                    "notes": ["Do not divide by zero; I know dividing by 0 looks yummy, but i promise it's not :c"],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from num).", 
+                        "the first operand in the equation (divided), and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand in the equation, being either a variable or a number constant."
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Comparison",
+            "description": "Instructions that compare two values, and save the result.",
+            "instructions": [
+                {
+                    "name": "and / nand",
+                    "description": "performs logical AND (both values are true) operation on the two value operands, assigning the value to OPERAND 2.",
+                    "notes": ["NAND is just AND, with the result flipped. As such, it is bundled into this description."],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a boolean constant."
+                    ]
+                },
+                {
+                    "name": "or / nor",
+                    "description": "performs logical OR (at least one value is true) operation on the two value operands, assigning the value to OPERAND 2.",
+                    "notes": ["NOR is just OR, with the result flipped. As such, it is bundled into this description."],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a boolean constant."
+                    ]
+                },
+                {
+                    "name": "xor",
+                    "description": "performs logical XOR (exculsive OR, one value must be true but not the other) operation on the two value operands, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a boolean constant."
+                    ]
+                },
+                {
+                    "name": "eqc / eqv | neqc / neqv",
+                    "description": "checks if two values are (eqc/eqv) / are not (neqc/neqv) equal, assigning the value to OPERAND 2.",
+                    "notes": [
+                        "eqc is meant for CONSTANT values, i.e. string literals; eqv is meant for VARIABLE values. This only applies to OPERAND 3 (operand 2 must still be a variable).",
+                        "neqc is the same as eqc, but with the result flipped, and neqv is the same as eqv with the result flipped. As such, they are bundled into this description."
+                    ],
+                    "operands": [
+                        "the type to compare the two values as.",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a constant (depending on the selected instruction)."
+                    ]
+                },
+                {
+                    "name": "gt",
+                    "description": "compares the numerical values of two values to check if the FIRST is GREATER THAN the SECOND, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a number constant."
+                    ]
+                },
+                {
+                    "name": "gte",
+                    "description": "compares the numerical values of two values to check if the FIRST is GREATER THAN OR EQUAL TO the SECOND, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a number constant."
+                    ]
+                },
+                {
+                    "name": "st",
+                    "description": "compares the numerical values of two values to check if the FIRST is SMALLER THAN the SECOND, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a number constant."
+                    ]
+                },
+                {
+                    "name": "ste",
+                    "description": "compares the numerical values of two values to check if the FIRST is SMALLER THAN OR EQUAL TO the SECOND, assigning the value to OPERAND 2.",
+                    "notes": [],
+                    "operands": [
+                        "the type you wish to save the result as (autoconverts from bool).",
+                        "the first operand to compare, and the variable that is overwritten (does not implicitly create variables).",
+                        "the second operand to compare, being either a variable or a number constant."
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Functions",
+            "description": "Instructions that relate to functions (subroutines).",
+            "instructions": [
+                {
+                    "name": "fun",
+                    "description": "declares a function and its properties, ended with \"end fun;\".",
+                    "notes": ["Argument indexing appears as $[argument number], starting from 1 (up to the amount of accepted arguments)."],
+                    "operands": ["the name of the function which you wish to declare.", "the amount of arguments accepted by the function."]
+                },
+                {
+                    "name": "call",
+                    "description": "calls a function (jumps into it).",
+                    "notes": ["OPERAND 2 and OPERAND 3 must be tacked on again for every argument the function takes (as in every argument requires another type decl. and value)."],
+                    "operands": [
+                        "the name of the function which you wish to execute.", 
+                        "(required if the function takes arguments, otherwise do not use) The type of the passed argument. V for a pre-existing variable, P for a reference / \"pointer\" to a pre-existing variable (changes will be reflected in the original variable), L for a pre-existing list, A for a reference / \"alias\" to a list, or a type name for a constant.",
+                        "(required if the function takes arguments, otherwise do not use) The data of the passed argument."
+                    ]
+                },
+                {
+                    "name": "ret",
+                    "description": "breaks out of a function, optionally returning a value to the scope in which the function was called.",
+                    "notes": [
+                        "The returned value is stored in a variable matching the function's name, prefixed with a dollar sign ($).",
+                        "If you are not returning a value, both operands can be safely ignored, otherwise both operands are needed.",
+                        "If you NEVER call ret in your function, your function will loop indefinitely, unless jumped out of elsewhere."
+                    ],
+                    "operands": [
+                        "(required to return a value) The type of data being returned. V for a pre-existing variable, L for a pre-existing list, or a type name for a constant.",
+                        "(required to return a value) The data being returned."
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Lists",
+            "description": "Instructions that relate to lists and their handling. Lists are NOT variables, they are ordered containers of variables.\nAll list operations must be prefixed with \"list\" (i.e. list new).",
+            "instructions": [
+                {
+                    "name": "new",
+                    "description": "creates a new list",
+                    "notes": [],
+                    "operands": ["the name of the list you wish to birth into existence."]
+                },
+                {
+                    "name": "appv / appc",
+                    "description": "appends a value (variable or constant) to a list.",
+                    "notes": ["appv uses variables only, appc uses constants only."],
+                    "operands": [
+                        "the name of the list you wish to append to.",
+                        "the data type of the value you wish to append (autoconverts variables).",
+                        "the value you wish to append to the variable (a variable or a constant depending on the instruction)."
+                    ]
+                },
+                {
+                    "name": "upv / upc",
+                    "description": "updates the stored value at an index in a list with a new value (variable or constant)",
+                    "notes": ["upv uses variables only, upc uses constants only."],
+                    "operands": [
+                        "the name of the list you wish to update a value of.",
+                        "the index of the value you wish to update, starting at 1.",
+                        "the data type of the value you wish to append (autoconverts variables).",
+                        "the value you wish to append to the variable (a variable or a constant depending on the instruction)."
+                    ]
+                },
+                {
+                    "name": "del",
+                    "description": "deletes an item from a list at a specified index.",
+                    "notes": [],
+                    "operands": ["the name of the list you wish to delete a value from.", "the index of the value you wish to delete, starting from 1."]
+                },
+                {
+                    "name": "acc",
+                    "description": "gets the value from a list at a specified index and assignes it to a variable. creates a variable, if it doesn't exist.",
+                    "notes": [],
+                    "operands": [
+                        "the name of the list you wish to delete a value from.", 
+                        "the index of the value you wish to delete, starting from 1.",
+                        "the name of the variable you wish to assign the retrieved value to."
+                    ]
+                },
+                {
+                    "name": "show",
+                    "description": "prints out the entire list to the console.",
+                    "notes": [],
+                    "operands": ["the name of the list you wish to print."]
+                },
+                {
+                    "name": "dump",
+                    "description": "writes the contents of a list to a file.",
+                    "notes": ["This instruction is not available in the \"demo version\" of SIMAS (also known as QDMAS)."],
+                    "operands": ["the name of the list you wish to write the contents of.", "the name of the file you wish to write the list's contents to."]
+                },
+                {
+                    "name": "load",
+                    "description": "loads the contents of a file and parses it into a list, if applicable. creates a list, if it doesn't exist.",
+                    "notes": ["This instruction is not available in the \"demo version\" of SIMAS (also known as QDMAS)."],
+                    "operands": ["the name of the list you wish to load (creates implicitly if it doesn't exist).", "the name of the file you wish to load the list's new contents from."]
+                },
+                {
+                    "name": "len",
+                    "description": "returns the number of elements within a list and assigns that number to a variable. creates a variable, if it doesn't exist.",
+                    "notes": [],
+                    "operands": ["the name of the list you wish to retrieve the length of.", "the name of the variable you wish to assign the value of the length of the list to."]
+                },
+                {
+                    "name": "copy",
+                    "description": "copies the contents of one list into another list. creates a list, if it doesn't exist.",
+                    "notes": [],
+                    "operands": ["the name of the list you wish to copy from (source list, must exist).", "the name of the list you wish to copy to (created if it does not exist)."]
+                }
+            ]
+        },
+        {
+            "name": "Miscellaneous Instructions",
+            "description": "Instructions that perform various unsorted tasks.",
+            "instructions": [
+                {
+                    "name": "@",
+                    "description": "declares a comment block.",
+                    "notes": ["Does not have any functionality. This is strictly a comment block, and as such, all code inside is automatically ignored. Terminated with a semicolon."],
+                    "operands": []
+                },
+                {
+                    "name": "quit",
+                    "description": "quits the currently running program.",
+                    "notes": [],
+                    "operands": []
+                },
+                {
+                    "name": "[type]",
+                    "description": "this in itself is not one instruction, but it will spawn a new variable of the specified type, set to its default value.",
+                    "notes": ["You are not allowed to call this with a variable name that has already been declared / created."],
+                    "operands": ["the name of the variable you wish to create."]
+                },
+                {
+                    "name": "block",
+                    "description": "define a basic block with its own scope, ended with \"end block;\".",
+                    "notes": [],
+                    "operands": []
+                },
+                {
+                    "name": "end",
+                    "description": "signals the end of a block.",
+                    "notes": [],
+                    "operands": ["the type of block to end (i.e. \"block\" or \"fun\")."]
+                },
+                {
+                    "name": "struct",
+                    "description": "declares a new structure to be added to the runtime. retrieve members with \"->\". ended with \"end struct\".",
+                    "notes": [],
+                    "operands": ["the name of the structure you wish to declare."]
+                },
+                {
+                    "name": "new",
+                    "description": "instantiates a struct.",
+                    "notes": [],
+                    "operands": ["the name of the structure you wish to instantiate.", "the name of the new structure instance."]
+                },
+                {
+                    "name": "import",
+                    "description": "import the contents of one SIMAS file into another.",
+                    "notes": ["This instruction is not available in the \"demo version\" of SIMAS (also known as QDMAS)."],
+                    "operands": ["the name of the file you wish to import in its entirety."]
+                },
+                {
+                    "name": "utilising",
+                    "description": "loads a SIMAS library for use.",
+                    "notes": ["This instruction is not available in the \"demo version\" of SIMAS (also known as QDMAS).", "This instruction is only known to work in Objective-CMAS."],
+                    "operands": [
+                        "the name of the library which you wish to load.", 
+                        "(required for namespacing) the word 'as'.", 
+                        "(required for namespacing) the prefix which all instructions inside shall require."
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "File I/O",
+            "description": "Instructions that read or write files on your system.",
+            "instructions": [
+                {
+                    "name": "read",
+                    "description": "reads the contents of a file and stores them into a variable as a string. creates a variable, if it doesn't exist.",
+                    "notes": ["This instruction is not available in the \"demo version\" of SIMAS (also known as QDMAS)."],
+                    "operands": ["the name of the file you wish to load the contents of.", "the name of the variable you wish to assign the contents to (created if it doesn't exist)."]
+                },
+                {
+                    "name": "write / writev",
+                    "description": "writes the contents of a string (variable or constant) to a file.",
+                    "notes": [
+                        "This instruction is not available in the \"demo version\" of SIMAS (also known as QDMAS).",
+                        "write uses a string constant, writev writes the contents of a variable."
+                    ],
+                    "operands": [
+                        "the name of the file you wish to write to.", 
+                        "the contents you wish to write to the file (a variable or a constant depending on the instruction)."
+                    ]
+                }
+            ]
+        }
+    ]
+}

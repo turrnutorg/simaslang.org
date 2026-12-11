@@ -57,33 +57,6 @@
 * define a label
 * OPERAND 1: name of the label
 
-### Math
-Note: If aiming for SIMASJS compatibility, ALL math ops require both operands going in must be NUM type and OPERAND 1 must be `num`. 
-
-#### - add
-* add the value of OPERAND 2 and 3 - the value will be assigned to OPERAND 2
-* OPERAND 1: the data type to assign to OPERAND 2
-* OPERAND 2: the first addend, being a variable name
-* OPERAND 3: the second addend, optionally being a variable name
-
-#### - sub
-* performs operation of OPERAND 2 minus OPERAND 3 - the value will be assigned to OPERAND 2
-* OPERAND 1: the data type to assign to OPERAND 2
-* OPERAND 2: the minuend, being a variable name
-* OPERAND 3: the subtrahend, optionally being a variable name
-
-#### - mul
-* performs operation of OPERAND 2 multiply OPERAND 3 - the value will be assigned to OPERAND 2
-* OPERAND 1: the data type to assign to OPERAND 2
-* OPERAND 2: the first factor, being a variable name
-* OPERAND 3: the second factor, optionally being a variable name
-
-#### - div
-* performs operation of OPERAND 2 divide OPERAND 3 - the value will be assigned to OPERAND 2
-* OPERAND 1: the data type to assign to OPERAND 2
-* OPERAND 2: the dividend, being a variable name
-* OPERAND 3: the divisor, optionally being a variable name
-
 ### Comparison
 Note: All comparison operators will OVERWRITE the FIRST variable passed in. Please make sure to `COPY` any variables you don't want to be overwritten.
 

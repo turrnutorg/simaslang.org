@@ -53,6 +53,17 @@ class SIMASVariable {
         return this.value;
     }
 
+    setWithType(data, type) {
+        this.type = type;
+        switch (type) {
+            case "num": this.data = Number(data); break;
+            case "str": this.data = data.toString(); break;
+            case "bool": this.data = Boolean(data); break;
+            default: break;
+        }
+        return this;
+    }
+
     set data(data) {
         if (!this.writable) {
             log("You have tried to assign a variable to an immutable value (such as 'in' or a constant).");
@@ -309,7 +320,7 @@ class SIMASRuntime {
             variables: new Map(),
             structs: new Map(),
             parent: block.isRoot ? null : this.stack[this.stack.length - 1],
-            associated: block,
+            block: block,
             child: null,
             data: null
         };
@@ -408,10 +419,11 @@ function parser(inputStr) { // back to human written code because i know how to 
     }
 
     lines.pop(); // remove empty element at end
-
+    
     const instructions = [];
     lines.forEach((instruction) => {
         const tokens = splitWhitespaceOutsideQuotes(instruction);
+        while (tokens[0].toLowerCase() === "please") tokens.shift();
         for (let i = 0; i < tokens.length; i++) {
             const arg = formatEscapes(tokens[i]);
             if (i === 0) {
@@ -424,7 +436,7 @@ function parser(inputStr) { // back to human written code because i know how to 
             };
             if (arg.length >= 2 && tokens[i].classification === "literalString") tokens[i].argument = arg.substring(1, arg.length - 1);
         }
-        instructions.push(tokens);
+        if (tokens.length > 0) instructions.push(tokens);
     });
     return instructions;
 }
@@ -484,7 +496,7 @@ async function endBlock(args) {
         log("Well... this is embarassing. The runtime just tried to end a non-existent block. Sorry!");
         return false;
     }
-    block.associated.behaviour.onEnd(block);
+    block.block.behaviour.onEnd(block);
     return true;
 }
 
@@ -498,7 +510,7 @@ function makeJump(name) {
     let notRoot = false;
     do {
         notRoot = !frame.block.isRoot;
-        label = frame.associated.labels.get(name);
+        label = frame.block.labels.get(name);
         if (label == undefined && notRoot) {
             let parent = frame.parent;
             runtimeState.removeFromStack(frame);
@@ -515,6 +527,32 @@ function makeJump(name) {
 
 async function jump(args) {
 
+}
+
+async function mathematics(args, math) {
+    const operand1 = await SIMASVariable.forName(args[1].argument);
+    if (operand1 == undefined || operand1 == null) { log(`Variable ${args[1].argument} does not exist, and hence, cannot have math done to it.`); return false; }
+    let operand2 = await SIMASVariable.forName(args[2].argument);
+    if (!operand2 && args[2].classification != "symbolName") {
+        log(`Variable ${args[2].argument} does not exist, and hence cannot be combined with ${args[1].argument}.`);
+        return false; 
+    } else if (!operand2) {
+        operand2 = SIMASVariable.varFromConstArg(args[2]);
+    }
+    let result;
+    switch (math) {
+        case "+": result = operand1.number + operand2.number; break;
+        case "-": result = operand1.number - operand2.number; break;
+        case "*": result = operand1.number * operand2.number; break;
+        case "/": 
+            if (operand2.number === 0) {
+                log("You cannot divide by zero, idiot.");
+                return false;
+            }
+            result = operand1.number / operand2.number; break;
+    }
+    operand1.setWithType(result, args[0].argument.toLowerCase());
+    return true;
 }
 
 function registerOps() {
@@ -557,11 +595,15 @@ function registerOps() {
         onEnd: (block) => {},
         nestable: false
     });
-    new SIMASOperation("printc", async () => {printout(args[0].argument); return true;}, 1, 1, makeClassifications(["literalString"]));
+    new SIMASOperation("printc", async (args) => {printout(args[0].argument); return true;}, 1, 1, makeClassifications(["literalString"]));
     new SIMASOperation("print", printv, 1, 1, makeClassifications(["symbolName", "input"]));
-    new SIMASOperation("println", async () => {printout("\n"); return true;}, 0, 0);
-    new SIMASOperation("prints", async () => {printout(" "); return true;}, 0, 0);
+    new SIMASOperation("println", async (args) => {printout("\n"); return true;}, 0, 0);
+    new SIMASOperation("prints", async (args) => {printout(" "); return true;}, 0, 0);
+    new SIMASOperation("add", async (args) => {return await mathematics(args, "+");}, 3, 3, makeClassifications(["typeName"], ["symbolName"], ["symbolName", "literalNumber", "input"]));
+    new SIMASOperation("sub", async (args) => {return await mathematics(args, "-");}, 3, 3, makeClassifications(["typeName"], ["symbolName"], ["symbolName", "literalNumber", "input"]));
+    new SIMASOperation("mul", async (args) => {return await mathematics(args, "*");}, 3, 3, makeClassifications(["typeName"], ["symbolName"], ["symbolName", "literalNumber", "input"]));
+    new SIMASOperation("div", async (args) => {return await mathematics(args, "/");}, 3, 3, makeClassifications(["typeName"], ["symbolName"], ["symbolName", "literalNumber", "input"]));
     new SIMASOperation("end", endBlock, 1, 1);
     new SIMASOperation("block", blockThings, 0, 0);
-    new SIMASOperation("heaven", async () => {window.location.href = "/heaven/"; return true;}, 0, 0);
+    new SIMASOperation("heaven", async (args) => {window.location.href = "/heaven/"; return true;}, 0, 0);
 }

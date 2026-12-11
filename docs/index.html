@@ -6,6 +6,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="/css/style.css">
         <link rel="stylesheet" href="/css/nav.css">
+        <link rel="stylesheet" href="/css/blurbs.css">
+        <link rel="stylesheet" href="/css/docs.css">
         <link rel="icon" href="/assets/favicon.ico">
         <title>SIMAS - Documentation</title>
     </head>
@@ -17,8 +19,34 @@
 
         <div id="stuffs">
             <main class="container">
-                <h1 class="page-heading">uhh</h1>
-                <p>there aint no docs cause its a mess of implementations. soz</p>
+                <h1 class="page-heading">Documentation</h1>
+                <p style="font-size: 22px;">The official documentation for the SIMAS programming language.</p>
+                <hr>
+                <h2>Data Types</h2>
+                <p style="text-align: center;">
+                    SIMAS has a few data types for you to use, each serving its own purpose.<br>
+                    These data types are available in every SIMAS implementation, guaranteed.
+                </p>
+                <div id="docs-datatypes" class="container"></div>
+                <hr>
+                <h2>Instructions</h2>
+                <p style="text-align: center;">
+                    SIMAS has many instructions that serve different purposes and take different operands.<br>
+                    These instructions here are the "basic" instructions, most of them are available in most implementations.<br>
+                    Please make sure to read the documentation provided with the implementation you intend to use, as 
+                    this is NOT meant to be a comprehensive list of every instruction ever created.<br>
+                    Additionally, this does not cover any libraries, only the ones bundled with the main implementations
+                    of the SIMAS programming language.<br>
+                    <strong><em>Furthermore</em></strong>, it is worth noting that some of these instructions may vary
+                    in behaviours depending on your implementation of choice.<br>
+                    It is <em>imperative</em> you take the time to properly read the provided documentation of the
+                    implementation, rather than simply relying on this.<br>
+                    This is only meant to be a general guideline for the standard instructions and how they behave,
+                    and the Turrnut Open Source Org. cannot stress this enough.
+                </p>
+                <div id="docs-instructions"></div>
+                <p>Reminder: ALWAYS check the documentation of the implementation you're using, it may be different!</p>
+                <br>
             </main>
         </div>
 
@@ -27,6 +55,7 @@
         </footer>
 
         <script src="/ecmascript/nav.js"></script>
+        <script src="/ecmascript/docsLoader.js"></script>
         <script defer>
             fetch('/navbar.html')
             .then(response => response.text())
@@ -40,6 +69,26 @@
             .then(data => {
                 document.getElementById('footer-placeholder').innerHTML = data;
             });
+
+            let documentation = null;
+            async function buildDocumentation() {
+                documentation = await loadDocs();
+
+                const types = document.getElementById("docs-datatypes");
+
+                buildTypes(documentation).forEach(element => {
+                    types.appendChild(element);
+                });
+
+                const insts = document.getElementById("docs-instructions");
+
+                documentation.sections.forEach((section) => {
+                    insts.appendChild(buildSection(section));
+                    insts.appendChild(document.createElement("hr"));
+                });
+            }
+
+            buildDocumentation();
         </script>
     </body>
 </html>
